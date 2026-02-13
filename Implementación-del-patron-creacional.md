@@ -33,7 +33,7 @@ class CucuService:
         self.notificador.enviar(f"Nuevo CUCU publicado: {cucu_obj.titulo}")
         return cucu_obj
 
-
+```
 ---
 
 # Módulo: Notificaciones
