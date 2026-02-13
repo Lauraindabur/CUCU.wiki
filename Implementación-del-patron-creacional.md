@@ -9,7 +9,8 @@ La publicación de comida casera implicaba validar los datos del plato, gestiona
 - *Builder:* CucuBuilder permite construir el objeto CUCU paso a paso, validando que todos los campos estén presentes antes de guardar.
 
 *Snippet Clave:*
-python
+```python
+
 # core/services.py
 from domain.cucu_builder import CucuBuilder
 from infra.notificacion_factory import NotificacionFactory
