@@ -142,3 +142,7 @@ class DiseñarCucuView(View):
 
 
 ---
+
+# Diagrama de clases
+![CUCU](https://github.com/user-attachments/assets/c32a9999-01bc-4303-ab13-713e5c306e28)
+
