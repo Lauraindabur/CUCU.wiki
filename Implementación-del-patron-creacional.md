@@ -10,7 +10,6 @@ La publicación de comida casera implicaba validar los datos del plato, gestiona
 
 *Snippet Clave:*
 ```python
-
 # core/services.py
 from domain.cucu_builder import CucuBuilder
 from infra.notificacion_factory import NotificacionFactory
@@ -47,7 +46,8 @@ La lógica de notificación estaba mezclado dentro de la vista y no permitía ca
     - Si es REAL, simula el envío real.
 
 *Snippet Clave:*
-python
+
+```python
 # infra/notificacion_factory.py
 import os
 
@@ -67,7 +67,9 @@ class NotificacionFactory:
             return Notificador()
         return NotificadorMock()
 
+```
 ---
+
 
 # Módulo: Construcción de CUCU (Builder)
 
@@ -78,7 +80,8 @@ La creación del objeto CUCU era propensa a errores y no validaba todos los camp
 - *Builder:* CucuBuilder permite construir el objeto paso a paso, validando que todos los campos estén presentes antes de llamar a build().
 
 *Snippet Clave:*
-python
+
+```python
 # domain/cucu_builder.py
 class CucuBuilder:
     def __init__(self):
@@ -112,7 +115,7 @@ class CucuBuilder:
             precio=self._precio,
             ubicacion=self._ubicacion
         )
-
+```
 
 ---
 
@@ -125,7 +128,7 @@ La vista mezclaba lógica de negocio y detalles de infraestructura, dificultando
 - La vista (DiseñarCucuView) solo recibe la petición y delega todo el flujo a CucuService.
 
 *Snippet Clave:*
-python
+```python
 # core/views.py
 from django.views import View
 from django.http import JsonResponse
@@ -141,7 +144,7 @@ class DiseñarCucuView(View):
         cucu = CucuService().disenhar_cucu(datos)
         return JsonResponse({'id': cucu.id, 'titulo': cucu.titulo})
 
-
+```
 ---
 
 # Diagrama de clases
