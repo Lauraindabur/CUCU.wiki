@@ -48,3 +48,13 @@ La propuesta de valor de CUCU consiste en generar beneficios para ambos lados de
 - Acceso a comida casera cercana.
 - Opciones generalmente más económicas que restaurantes o domicilios.
 - Disponibilidad rápida dentro de la misma zona.
+
+---
+
+## Entregables
+
+- [Entregable 1](./Entregable1.md)
+- [Entregable 2](./entregable2.md)
+- [Entregable 3](./entregable3.md)
+
+Cada enlace dirige a una página donde se encuentra el detalle correspondiente a ese entregable.
