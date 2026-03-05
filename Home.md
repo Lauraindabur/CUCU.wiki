@@ -1,4 +1,4 @@
-# CUCU
+#🍜 CUCU
 
 ## Business Case (Nicho de Mercado)
 
@@ -56,6 +56,6 @@ La documentación detallada de cada entregable se encuentra en la Wiki del proye
 
 | Entregable | Enlace |
 |------------|--------|
-| Entregable 1 | [Ver documentación](../../wiki/Entregable1) |
+| Entregable 1 | [Ver documentación](https://github.com/Lauraindabur/CUCU/wiki/Entregable1) |
 | Entregable 2 | [Ver documentación](../../wiki/Entregable-2) |
 | Entregable 3 | [Ver documentación](../../wiki/Entregable-3) |
