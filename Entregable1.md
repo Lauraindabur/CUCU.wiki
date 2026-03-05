@@ -49,6 +49,8 @@ Funcionalidad seleccionada: **Creación de Pedido** (agregado `Pedido` + `Pedido
 - Notificación: `NotificacionService.enviar` → `NotificacionFactory.crear`.
 
 ### Diagrama 
+<img width="632" height="738" alt="image" src="https://github.com/user-attachments/assets/d6db324c-2f32-4d3f-9059-9d0def1a0c1a" />
+
 
 
 ## 3) Preparación para un API Gateway (visión de escalabilidad)
