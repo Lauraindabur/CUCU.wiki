@@ -1,5 +1,3 @@
-# Wiki Técnica
-
 ## 1) Justificación de la estructura de carpetas
 
 El proyecto está organizado como un **monolito modular** en Django, separando el dominio por **bounded contexts** (apps). Cada app mantiene una estructura consistente (presentación + aplicación/servicios + dominio/modelos), lo que facilita mantener SRP y evita acoplamientos accidentales.
