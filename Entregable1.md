@@ -114,12 +114,12 @@ El sistema está razonablemente preparado para operar detrás de un **API Gatewa
 
 ### 3.1 API stateless y autenticación
 
-- La API se consume vía HTTP y se apoya en autenticación basada en token (JWT en `accounts/services.py` y `IsAuthenticated` en endpoints protegidos), lo cual favorece el **escalado horizontal** (múltiples instancias) al no depender de sesión en memoria.
+- La API se consume vía HTTP y se apoya en autenticación basada en token. En [config/settings.py](../config/settings.py) están habilitados **TokenAuthentication (DRF)** y **JWTAuthentication (SimpleJWT)**, lo cual favorece el **escalado horizontal** (múltiples instancias) al no depender de sesión en memoria.
 
 ### 3.2 Enrutamiento claro y prefijo `/api/`
 
 - En [config/urls.py](../config/urls.py) existen rutas bajo `/api/` para los módulos principales, lo que permite al Gateway:
-  - rutar `/api/accounts/*`, `/api/market/*`, etc. (o directamente `/api/*` hacia el backend)
+  - rutar `/api/*` hacia el backend (por ejemplo: `/api/registro`, `/api/login`, `/api/publicaciones`, `/api/pedidos`, `/api/pagos`, `/api/notificaciones/...`).
   - aplicar políticas (rate limit, auth, caching) por prefijo.
 - También existen “aliases” sin prefijo (ej. `/login`, `/pedidos`). Esto es útil para pruebas/UX local; si se desea una integración más estándar con Gateway, se recomienda promover `/api/...` como única superficie pública.
 
@@ -148,12 +148,3 @@ En un escenario futuro, el Gateway podría:
 
 - El Gateway facilita versionamiento (`/api/v1/...`). El proyecto ya tiene el prefijo `/api/`, por lo que migrar a `/api/v1/` es un cambio mecánico en rutas/rewrites.
 
-
-## Referencias rápidas del código
-
-- URLs del proyecto: [config/urls.py](../config/urls.py)
-- Crear pedido (presentación): [market/api_views.py](../market/api_views.py)
-- Crear pedido (servicio): [market/services.py](../market/services.py)
-- Builder de Pedido: [market/builders.py](../market/builders.py)
-- Pagos (servicio + factory de gateway): [payments/services.py](../payments/services.py), [payments/gateways.py](../payments/gateways.py)
-- Notificaciones (service + factory): [notifications/services.py](../notifications/services.py), [notifications/infra/factories.py](../notifications/infra/factories.py)
