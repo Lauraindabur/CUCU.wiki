@@ -1,4 +1,4 @@
-#🍜 CUCU
+# CUCU
 
 ## Business Case (Nicho de Mercado)
 
