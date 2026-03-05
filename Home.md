@@ -50,11 +50,12 @@ La propuesta de valor de CUCU consiste en generar beneficios para ambos lados de
 - Disponibilidad rápida dentro de la misma zona.
 
 ---
-
 ## Entregables
 
-- [Entregable 1](./Entregable1.md)
-- [Entregable 2](./entregable2.md)
-- [Entregable 3](./entregable3.md)
+La documentación detallada de cada entregable se encuentra en la Wiki del proyecto.
 
-Cada enlace dirige a una página donde se encuentra el detalle correspondiente a ese entregable.
+| Entregable | Enlace |
+|------------|--------|
+| Entregable 1 | [Ver documentación](../../wiki/Entregable1) |
+| Entregable 2 | [Ver documentación](../../wiki/Entregable-2) |
+| Entregable 3 | [Ver documentación](../../wiki/Entregable-3) |
