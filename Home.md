@@ -1,31 +1,50 @@
-El Business Case (Nicho de Mercado)
-• Definición clara (nombre y nicho específico).
-El proyecto se llama CUCU, un nombre que nace de la combinación entre “cocas” (comida
-casera empacada tipo lonchera) y ubicación, porque el corazón del sistema es conectar oferta y
-demanda de comida casera usando cercanía geográfica. Es un marketplace local de comida
-casera orientado a personas que cocinan en casa y les sobra comida, especialmente personas
-que viven solas o que preparan comida para varios días y terminan con porciones extra.
+# CUCU
 
-• Transaccionalidad (flujo completo de compra).
-El proceso empieza con el registro del usuario, donde se da la posibilidad de adjuntar un
-certificado de manipulación de alimentos para generar confianza en los demás usuarios.
-Cualquier usuario puede actuar como vendedor o comprador (roles dinámicos), y si decide
-vender publica una “coca” diligenciando un formulario con nombre del plato, descripción y
-precio, mientras que la ubicación se captura automáticamente desde el dispositivo. A partir de
-ahí otros usuarios cercanos reciben notificaciones sobre ventas disponibles en su zona; cuando
-un comprador acepta una oferta, procede a realizar el pago, pero el sistema incluye una
-condición esencial de cierre: la transacción solo se completa al 100% cuando ambos usuarios se
-encuentran en la misma ubicación, lo que funciona como verificación de entrega y reduce el
-riesgo de fraudes o incumplimientos. Finalmente, después de la entrega, el comprador puede
-calificar la experiencia, y el sistema actualiza el historial del vendedor.
+## Business Case (Nicho de Mercado)
 
-• Propuesta de valor (problema que resuelve).
-CUCU resuelve un problema cotidiano y muy común: el desperdicio o subutilización de comida
-casera que sobra cuando una persona cocina para varios días, especialmente en hogares
-unipersonales. Muchas veces esa comida extra se termina dañando, ocupando espacio o
-simplemente se pierde, mientras que al mismo tiempo existen personas cerca que necesitan una
-opción rápida, accesible y “casera” sin depender de restaurantes o domicilios costosos. La
-propuesta de valor de CUCU es convertir ese excedente en una solución útil para ambos lados:
-para el vendedor, es una forma de monetizar comida que de otro modo se perdería, y para el
-comprador, es acceso a comida casera cercana, normalmente más económica y disponible de
-manera inmediata.
+### Definición del proyecto
+
+CUCU es un marketplace local de comida casera que conecta a personas que tienen porciones adicionales de comida con usuarios cercanos interesados en adquirirlas. El nombre del proyecto surge de la combinación entre “cocas”, término utilizado para referirse a comida casera empacada tipo lonchera, y el concepto de ubicación, ya que el funcionamiento de la plataforma se basa en la cercanía geográfica entre los usuarios.
+
+La plataforma está orientada principalmente a personas que cocinan en casa y terminan con porciones adicionales de comida. Esto ocurre con frecuencia en hogares unipersonales o en situaciones donde se cocina para varios días y quedan porciones que podrían desperdiciarse. CUCU permite que esa comida pueda ser ofrecida a otras personas cercanas que buscan una alternativa rápida, económica y casera para alimentarse.
+
+---
+
+### Flujo transaccional
+
+El proceso dentro de CUCU comienza con el registro de los usuarios en la plataforma. Durante este proceso, el sistema permite adjuntar de forma opcional un certificado de manipulación de alimentos, lo cual funciona como un mecanismo para generar mayor confianza dentro de la comunidad.
+
+Una característica importante del sistema es que los usuarios no tienen roles fijos. Cualquier persona puede actuar tanto como comprador como vendedor dependiendo de la acción que realice dentro de la plataforma.
+
+Cuando un usuario decide vender comida, puede publicar una “coca” diligenciando un formulario que incluye:
+
+- Nombre del plato  
+- Descripción  
+- Precio  
+
+La ubicación se obtiene automáticamente desde el dispositivo del usuario, lo que permite identificar compradores cercanos.
+
+Una vez publicada la oferta, los usuarios ubicados en la misma zona pueden recibir notificaciones sobre comida disponible en su área. Si un comprador decide aceptar la oferta, procede a realizar el pago dentro de la plataforma.
+
+El sistema incluye una condición importante para el cierre de la transacción: la compra solo se considera completada cuando ambos usuarios se encuentran en la misma ubicación. Este mecanismo funciona como una verificación de entrega, permitiendo confirmar que el intercambio ocurrió efectivamente y reduciendo el riesgo de fraudes o incumplimientos.
+
+Después de la entrega, el comprador tiene la posibilidad de calificar la experiencia. Esta calificación se incorpora al historial del vendedor y contribuye a la construcción de su reputación dentro de la plataforma.
+
+---
+
+### Propuesta de valor
+
+CUCU busca resolver un problema cotidiano relacionado con el desperdicio o la subutilización de comida casera. Cuando una persona cocina para varios días o prepara cantidades grandes de alimento, es común que queden porciones adicionales que finalmente se dañan o se desperdician.
+
+Al mismo tiempo, muchas personas cercanas necesitan una opción de comida rápida, accesible y casera, pero no siempre desean depender de restaurantes o servicios de domicilio que suelen ser más costosos.
+
+La propuesta de valor de CUCU consiste en generar beneficios para ambos lados de la interacción:
+
+**Para quien vende:**
+- Permite monetizar comida que de otro modo podría desperdiciarse.
+- Ofrece una forma sencilla de generar ingresos adicionales.
+
+**Para quien compra:**
+- Acceso a comida casera cercana.
+- Opciones generalmente más económicas que restaurantes o domicilios.
+- Disponibilidad rápida dentro de la misma zona.
