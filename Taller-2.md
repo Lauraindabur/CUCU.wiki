@@ -1,4 +1,4 @@
-# Taller 02 - Strangler Pattern
+# Strangler Pattern
 
 ## Documentacion de la parte de Nginx y seleccion del modulo
 
