@@ -152,6 +152,69 @@ Comportamiento definido:
 - `docker-compose.nginx.snippet.yml`: referencia para integrar Nginx en Compose.
 - `payment_microservice/docker-compose.example.yml`: ajustado para usar la configuracion oficial de Nginx en la raiz.
 
+## 4. Impacto esperado en el sistema
+
+La adopción del Strangler Pattern y la extracción del módulo de pagos hacia un microservicio en Flask generan un impacto progresivo en la arquitectura del sistema, mejorando su flexibilidad y permitiendo evolucionar sin comprometer la estabilidad del monolito en Django.
+
+Uno de los efectos más importantes es el aislamiento del riesgo, ya que los cambios en la lógica de pagos dejan de afectar directamente al resto del sistema. Esto permite trabajar sobre el microservicio de forma independiente, con mayor control sobre pruebas y despliegues.
+
+En este contexto, se introducen varias mejoras clave:
+
+- Aislamiento de la lógica de pagos respecto al monolito  
+- Ciclos de despliegue independientes entre Django y Flask  
+- Centralización de logs y métricas del módulo de pagos  
+
+Adicionalmente, esta decisión arquitectónica no solo resuelve una necesidad puntual, sino que prepara el sistema para evolucionar hacia un modelo más modular. La separación facilita que otros módulos puedan migrarse progresivamente siguiendo el mismo patrón, sin necesidad de una reescritura completa.
+
+Esto habilita nuevas capacidades en el sistema como:
+
+- Posibilidad de extraer futuros microservicios (notifications, geo, etc.)  
+- Trabajo paralelo de equipos sin generar conflictos directos  
+- Base preparada para despliegues en entornos orquestados como Kubernetes  
+
+Desde el punto de vista de riesgos, la migración se realiza de manera controlada, permitiendo validar el nuevo servicio sin afectar la operación actual. El sistema continúa funcionando mientras el tráfico se redirige progresivamente, lo que reduce el impacto ante posibles fallos.
+
+## 5. Diagrama de la nueva arquitectura (texto/mermaid)
+
+```mermaid
+graph TB
+    Cliente[" Cliente Externo<br/>HTTP Port 80"]
+    
+    Nginx[" Nginx<br/>Port 80<br/>Proxy Reverso<br/>Gateway de entrada"]
+    
+    subgraph Django[" Monolito Django"]
+        DjangoServer["Django Server<br/>Port 8000<br/>manage.py runserver"]
+        DjangoApps["Aplicaciones:<br/>- accounts<br/>- market<br/>- geo<br/>- notifications<br/>- ratings<br/>- transactions<br/>- trust"]
+    end
+    
+    subgraph Flask[" Microservicio Flask - PAYMENTS"]
+        FlaskServer["Flask + Gunicorn<br/>Port 8080<br/>Payment Service"]
+        FlaskModules["Módulos:<br/>- routes (/api/v2/payments)<br/>- services<br/>- validators<br/>- repositories"]
+    end
+    
+    DBDjango["SQLite<br/>Django DB<br/>db.sqlite3<br/>accounts, market,<br/>geo, notifications"]
+    
+    DBFlask["SQLite<br/>Payments DB<br/>/app/data/payments.db<br/>Aislada del monolito"]
+    
+    Cliente -->|HTTP| Nginx
+    
+    Nginx -->|/api/v1/*| DjangoServer
+    Nginx -->|/api/v2/payments| FlaskServer
+    Nginx -->|/static/* /media/* /*| DjangoServer
+    
+    DjangoServer --> DjangoApps
+    DjangoApps --> DBDjango
+    
+    FlaskServer --> FlaskModules
+    FlaskModules --> DBFlask
+    
+    style Cliente fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    style Nginx fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style Django fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    style Flask fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style DBDjango fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    style DBFlask fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+```
 ## Conclusion
 
 La solucion aplica correctamente el patron Strangler, ya que permite mantener operativo el monolito mientras la funcionalidad de pagos empieza a migrarse a un microservicio independiente. Esto reduce riesgo, evita una reescritura total y prepara al sistema para una evolucion gradual.
