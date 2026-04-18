@@ -16,17 +16,10 @@ Se selecciono el modulo de pagos como funcionalidad a migrar.
 | notifications | Media | Medio | Bajo |
 | market | Alta | Medio | Medio |
 | geo | Baja | Bajo | Bajo |
-| ratings | Media | Bajo | Bajo |
-| transactions | Alta | Alto | Medio |
 
 ## 2. Justificacion de la decision
 
-El modulo de pagos fue elegido porque cumple mejor con los criterios del taller y representa una funcionalidad critica del sistema.
-
-- Frecuencia de cambio: las reglas de validacion, los estados del pago, el manejo de errores y la integracion con pasarelas pueden cambiar con frecuencia.
-- Consumo de recursos: aunque no sea el modulo mas pesado en calculo, si concentra operaciones sensibles, validaciones, persistencia y potencial integracion externa.
-- Acoplamiento controlable: depende del flujo de pedidos, pero su logica puede aislarse detras de una API REST sin migrar el resto del monolito.
-- Impacto de negocio: cualquier falla en pagos afecta directamente la operacion principal, por lo que aislar esta funcionalidad mejora mantenibilidad y evolucion futura.
+Se selecciono el modulo de pagos porque constituye una funcionalidad critica del sistema, con reglas de negocio sensibles, potencial de evolucion frecuente y necesidad de aislamiento operativo. Su extraccion a un microservicio permite desacoplar una parte importante del flujo transaccional sin intervenir todo el monolito, lo que lo convierte en un candidato adecuado para aplicar el Strangler Pattern. Ademas, su exposicion mediante una API REST facilita la coexistencia entre la version legacy y la nueva implementacion.
 
 ## 3. Separacion tecnica
 
