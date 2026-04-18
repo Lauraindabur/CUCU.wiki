@@ -1,5 +1,3 @@
-# Strangler Pattern
-
 ## Documentacion de la parte de Nginx y seleccion del modulo
 
 Este documento resume la parte del taller asociada a la seleccion de la funcionalidad a migrar y a la orquestacion del trafico con Nginx dentro de una migracion hibrida de monolito a microservicios.
