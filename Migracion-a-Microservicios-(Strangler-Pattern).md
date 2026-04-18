@@ -56,7 +56,54 @@ Esta separacion permite que pagos tenga su propio ciclo de despliegue, escalado 
 
 ### Parte Docker
 
-AQUI AGREGA LAURA
+
+Se implementó una estrategia de contenedorización que permite que tanto el monolito en Django como el microservicio en Flask se ejecuten de forma aislada pero coordinada. Docker encapsula cada servicio junto con sus dependencias, evitando conflictos de versiones y garantizando consistencia entre entornos.
+
+La elección de Docker se justifica porque facilita el despliegue reproducible, permite el escalado independiente de cada componente y asegura aislamiento operativo, lo cual es clave en una arquitectura basada en Strangler Pattern donde coexisten múltiples tecnologías.
+
+**Implementación realizada**  
+Se definieron Dockerfiles independientes para cada servicio:
+
+- **Django (raíz del proyecto)**  
+  - Imagen base ligera `python:3.13-slim`  
+  - Instalación de dependencias desde `requirements.txt`  
+  - Exposición del puerto `8000`  
+  - Ejecución mediante `python manage.py runserver 0.0.0.0:8000`  
+
+- **Flask (payment_microservice/)**  
+  - Imagen base ligera `python:3.12-slim`  
+  - Instalación de dependencias específicas del microservicio  
+  - Exposición del puerto `8080`  
+  - Ejecución mediante `gunicorn --bind 0.0.0.0:8080 --workers 1 --threads 4 run:app`  
+  - Uso de un volumen persistente en `/app/data` para almacenamiento de datos de pagos (SQLite)  
+
+La orquestación se realiza mediante un archivo `docker-compose.yml` centralizado que coordina los siguientes servicios:
+
+- **Nginx** como gateway de entrada (puerto 80 público)  
+- **Django** como aplicación monolítica (puerto 8000 interno)  
+- **payment-service** como microservicio de pagos (puerto 8080 interno)  
+
+Cada servicio incluye:
+
+- Dependencias explícitas para controlar el orden de inicio  
+- Variables de entorno necesarias para su configuración  
+- Volúmenes para persistencia de datos  
+- Política de reinicio automático (`unless-stopped`)  
+
+**Flujo de comunicación**  
+El tráfico externo ingresa a través de Nginx, el cual actúa como punto de entrada único y redirige las solicitudes hacia Django o el microservicio de pagos según la ruta definida.
+
+**Valor arquitectónico**  
+Esta contenedorización permite que ambos servicios evolucionen de forma independiente sin conflictos de dependencias. Cada componente puede escalarse, actualizarse y desplegarse sin afectar al otro. El uso de volúmenes asegura la persistencia de datos, mientras que la configuración centralizada garantiza consistencia entre entornos de desarrollo, pruebas y producción.
+
+**Archivos relacionados con esta parte**
+
+- `Dockerfile` (raíz): definición de la imagen para Django  
+- `payment_microservice/Dockerfile`: definición de la imagen para Flask  
+- `docker-compose.yml`: orquestación de los servicios  
+- `.dockerignore`: exclusión de archivos innecesarios en las imágenes  
+- `requirements.txt`: dependencias del monolito  
+- `payment_microservice/requirements.txt`: dependencias del microservicio  
 
 ### Parte Nginx
 
