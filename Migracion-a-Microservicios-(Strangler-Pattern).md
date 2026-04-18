@@ -1,3 +1,5 @@
+# Migracion a Microservicios (Strangler Pattern)
+
 Esta pagina resume la decision arquitectonica tomada para aplicar el patron Strangler en el proyecto, la justificacion de la funcionalidad elegida y la separacion tecnica lograda entre el monolito Django y el nuevo microservicio.
 
 ## Objetivo
@@ -10,12 +12,14 @@ Se selecciono el modulo de pagos como funcionalidad a migrar.
 
 ### Matriz de decision
 
-| Modulo | Frecuencia de cambio | Consumo de recursos | Acoplamiento | Decision |
-| --- | --- | --- | --- | --- |
-| Pagos | Alta | Medio-Alto | Medio-Bajo | Seleccionado |
-| Notificaciones | Media | Medio | Bajo | No seleccionado |
-| Geo | Media | Alto | Medio | No seleccionado |
-| Autenticacion | Alta | Medio | Alto | No seleccionado |
+| Modulo | Frecuencia de cambio | Consumo de recursos | Acoplamiento |
+| --- | --- | --- | --- |
+| payments | Alta | Alto | Bajo |
+| notifications | Media | Medio | Bajo |
+| market | Alta | Medio | Medio |
+| geo | Baja | Bajo | Bajo |
+| ratings | Media | Bajo | Bajo |
+| transactions | Alta | Alto | Medio |
 
 ## 2. Justificacion de la decision
 
