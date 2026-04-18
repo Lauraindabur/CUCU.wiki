@@ -78,10 +78,6 @@ Comportamiento definido:
 - `docker-compose.nginx.snippet.yml`: referencia para integrar Nginx en Compose.
 - `payment_microservice/docker-compose.example.yml`: ajustado para usar la configuracion oficial de Nginx en la raiz.
 
-## Estado actual
-
-La decision del modulo ya quedo justificada y la parte de Nginx ya quedo implementada. Queda pendiente completar en esta misma pagina la documentacion detallada de Flask y Docker por parte del resto del equipo.
-
 ## Conclusion
 
 La solucion aplica correctamente el patron Strangler, ya que permite mantener operativo el monolito mientras la funcionalidad de pagos empieza a migrarse a un microservicio independiente. Esto reduce riesgo, evita una reescritura total y prepara al sistema para una evolucion gradual.
