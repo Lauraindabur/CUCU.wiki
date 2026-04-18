@@ -1,16 +1,14 @@
-## Documentacion de la parte de Nginx y seleccion del modulo
-
-Este documento resume la parte del taller asociada a la seleccion de la funcionalidad a migrar y a la orquestacion del trafico con Nginx dentro de una migracion hibrida de monolito a microservicios.
+Esta pagina resume la decision arquitectonica tomada para aplicar el patron Strangler en el proyecto, la justificacion de la funcionalidad elegida y la separacion tecnica lograda entre el monolito Django y el nuevo microservicio.
 
 ## Objetivo
 
 Aplicar el patron Strangler para permitir la convivencia entre el monolito en Django y un nuevo microservicio en Flask, redirigiendo el trafico de una funcionalidad especifica sin reemplazar todo el sistema de una sola vez.
 
-## Modulo seleccionado
+## 1. Decision del modulo
 
 Se selecciono el modulo de pagos como funcionalidad a migrar.
 
-## Matriz de decision
+### Matriz de decision
 
 | Modulo | Frecuencia de cambio | Consumo de recursos | Acoplamiento | Decision |
 | --- | --- | --- | --- | --- |
@@ -19,7 +17,7 @@ Se selecciono el modulo de pagos como funcionalidad a migrar.
 | Geo | Media | Alto | Medio | No seleccionado |
 | Autenticacion | Alta | Medio | Alto | No seleccionado |
 
-## Justificacion de la seleccion
+## 2. Justificacion de la decision
 
 El modulo de pagos fue elegido porque cumple mejor con los criterios del taller y representa una funcionalidad critica del sistema.
 
@@ -28,7 +26,31 @@ El modulo de pagos fue elegido porque cumple mejor con los criterios del taller 
 - Acoplamiento controlable: depende del flujo de pedidos, pero su logica puede aislarse detras de una API REST sin migrar el resto del monolito.
 - Impacto de negocio: cualquier falla en pagos afecta directamente la operacion principal, por lo que aislar esta funcionalidad mejora mantenibilidad y evolucion futura.
 
-## Solucion arquitectonica
+## 3. Separacion tecnica
+
+### Parte Flask
+
+Espacio reservado para que el equipo documente aqui la extraccion de la logica de pagos hacia Flask.
+
+Sugerencias para completar esta seccion:
+
+- Endpoint o endpoints expuestos por el microservicio.
+- Logica de negocio aislada del monolito.
+- Manejo de errores y respuestas JSON.
+- Estructura general del microservicio.
+
+### Parte Docker
+
+Espacio reservado para que el equipo documente aqui la contenedorizacion e integracion con Docker.
+
+Sugerencias para completar esta seccion:
+
+- Dockerfile del microservicio.
+- Servicio agregado en docker-compose.yml.
+- Red o comunicacion entre Django, Flask y Nginx.
+- Variables de entorno o volumenes necesarios.
+
+### Parte Nginx
 
 Se configuro Nginx como gateway de entrada para bifurcar el trafico entre el monolito y el microservicio.
 
@@ -36,7 +58,7 @@ Se configuro Nginx como gateway de entrada para bifurcar el trafico entre el mon
 - La funcionalidad nueva de pagos se expone mediante `/api/v2/payments` y se envia al microservicio de pagos.
 - El resto del trafico del sistema continua llegando al monolito.
 
-### Snippet arquitectonico
+#### Snippet arquitectonico
 
 ```nginx
 server {
@@ -57,7 +79,7 @@ server {
 }
 ```
 
-## Implementacion realizada
+#### Implementacion realizada
 
 La configuracion oficial de borde quedo centralizada en el archivo `nginx.conf` de la raiz del proyecto.
 
@@ -69,7 +91,7 @@ Comportamiento definido:
 - `/`, `/static/` y `/media/` permanecen en Django.
 - `/health` permite verificar rapidamente que Nginx esta arriba.
 
-## Archivos relacionados con esta parte
+#### Archivos relacionados con esta parte
 
 - `nginx.conf`: configuracion principal del proxy reverso.
 - `docker-compose.nginx.snippet.yml`: referencia para integrar Nginx en Compose.
@@ -77,7 +99,7 @@ Comportamiento definido:
 
 ## Estado actual
 
-La parte de Nginx y de seleccion arquitectonica ya quedo implementada. Lo pendiente para cerrar la infraestructura completa es la integracion final del `docker-compose.yml` por parte del equipo encargado de Docker.
+La decision del modulo ya quedo justificada y la parte de Nginx ya quedo implementada. Queda pendiente completar en esta misma pagina la documentacion detallada de Flask y Docker por parte del resto del equipo.
 
 ## Conclusion
 
