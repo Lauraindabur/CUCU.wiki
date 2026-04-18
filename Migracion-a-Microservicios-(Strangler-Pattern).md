@@ -1,5 +1,3 @@
-# Migracion a Microservicios (Strangler Pattern)
-
 Esta pagina resume la decision arquitectonica tomada para aplicar el patron Strangler en el proyecto, la justificacion de la funcionalidad elegida y la separacion tecnica lograda entre el monolito Django y el nuevo microservicio.
 
 ## Objetivo
