@@ -25,25 +25,11 @@ Se selecciono el modulo de pagos porque constituye una funcionalidad critica del
 
 ### Parte Flask
 
-Espacio reservado para que el equipo documente aqui la extraccion de la logica de pagos hacia Flask.
-
-Sugerencias para completar esta seccion:
-
-- Endpoint o endpoints expuestos por el microservicio.
-- Logica de negocio aislada del monolito.
-- Manejo de errores y respuestas JSON.
-- Estructura general del microservicio.
+AQUI AGREGA ATHINA
 
 ### Parte Docker
 
-Espacio reservado para que el equipo documente aqui la contenedorizacion e integracion con Docker.
-
-Sugerencias para completar esta seccion:
-
-- Dockerfile del microservicio.
-- Servicio agregado en docker-compose.yml.
-- Red o comunicacion entre Django, Flask y Nginx.
-- Variables de entorno o volumenes necesarios.
+AQUI AGREGA LAURA
 
 ### Parte Nginx
 
