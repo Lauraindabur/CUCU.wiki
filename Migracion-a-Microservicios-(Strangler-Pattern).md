@@ -25,7 +25,34 @@ Se selecciono el modulo de pagos porque constituye una funcionalidad critica del
 
 ### Parte Flask
 
-AQUI AGREGA ATHINA
+**Parte Flask**  
+Se implementó el microservicio de pagos en Flask para extraer del monolito Django una funcionalidad con limites claros, contrato HTTP definido y posibilidad de evolucionar de forma independiente.
+
+La eleccion de Flask se justificó porque permite construir un servicio pequeño, directo y enfocado en una sola responsabilidad, sin la sobrecarga de un framework mas grande. Para un modulo como pagos, donde se requiere exponer endpoints REST, validar datos, responder en JSON y simular procesamiento, Flask ofrece una base simple, mantenible y facil de desplegar en contenedores.
+
+Este modulo es buen candidato para aplicar Strangler Pattern porque el dominio de pagos esta bien delimitado respecto al resto del sistema. La funcionalidad puede aislarse detras de una nueva ruta `/api/v2/payments`, mientras el monolito sigue atendiendo el resto de endpoints sin interrupciones. Esto permite migrar de forma gradual, reducir riesgo y validar el comportamiento del nuevo servicio antes de seguir extrayendo otros modulos.
+
+**Implementacion realizada**  
+El microservicio de pagos quedo definido como un servicio REST independiente encargado unicamente de crear pagos y consultar su estado.
+
+Comportamiento definido:
+
+- `POST /api/v2/payments` registra una solicitud de pago y ejecuta una simulacion de procesamiento.
+- `GET /api/v2/payments/<id>` consulta el estado actual de un pago previamente creado.
+- La entrada se valida antes de procesarse, verificando usuario, pedido, monto, moneda y metodo de pago.
+- Las respuestas se entregan siempre en formato JSON.
+- Los errores se manejan de forma estructurada con codigos `400`, `404` y `500`.
+- La logica de negocio se separo de la capa HTTP para mantener el servicio ordenado y facilitar su evolucion.
+- El procesamiento es simulado, por lo que no depende de una pasarela real y puede usarse en pruebas de migracion e integracion.
+
+**Valor arquitectonico**  
+Esta separacion permite que pagos tenga su propio ciclo de despliegue, escalado y mantenimiento, sin obligar a modificar continuamente el monolito. Tambien deja preparado el camino para reemplazar mas adelante la simulacion por una integracion real con proveedores externos, manteniendo estable el contrato de la API.
+
+**Archivos relacionados con esta parte**  
+- `payment_microservice/app/`: implementacion del microservicio Flask.
+- `payment_microservice/requirements.txt`: dependencias del servicio.
+- `payment_microservice/Dockerfile`: empaquetado del microservicio para Docker.
+- `payment_microservice/docker-compose.example.yml`: referencia de integracion con el entorno contenedorizado.
 
 ### Parte Docker
 
