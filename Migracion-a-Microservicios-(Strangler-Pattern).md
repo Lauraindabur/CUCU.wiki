@@ -200,7 +200,7 @@ graph TB
     
     Nginx -->|/api/v1/*| DjangoServer
     Nginx -->|/api/v2/payments| FlaskServer
-    Nginx -->|/static/* /media/* /*| DjangoServer
+    Nginx -->|/static/* /media/* /default/*| DjangoServer
     
     DjangoServer --> DjangoApps
     DjangoApps --> DBDjango
