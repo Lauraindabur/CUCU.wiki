@@ -300,12 +300,3 @@ Adapter de terceros (DIP):
 
 Adapter de proveedor aliado/interno:
 - Pago desacoplado mediante fabrica/estrategia para seleccionar pasarela de autorizacion sin acoplar el dominio a una implementacion concreta.
-
-## 17. Recomendacion para Sustentacion
-
-Para presentar evidencia de forma clara frente al evaluador:
-1. Mostrar primero docker compose ps con estado de servicios.
-2. Ejecutar GET /health y dos endpoints de negocio con 200.
-3. Ejecutar POST+GET de publications para probar Servicio a Proveer JSON.
-4. Explicar que un 404 funcional (transactions sin dato) es diferente de un 502 de infraestructura.
-5. Cerrar con la matriz de trazabilidad y la cobertura migrada del 86.7%.
