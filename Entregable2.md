@@ -1,5 +1,3 @@
-# Entrega 2 - Documentacion Tecnica
-
 ## 1. Proposito
 Este documento consolida la arquitectura, implementacion y evidencias de la Entrega 2: migracion a microservicios, integracion y resiliencia.
 
