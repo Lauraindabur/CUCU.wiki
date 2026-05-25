@@ -58,8 +58,7 @@ Incluye:
 - notifications-worker
 
 ### 4.2 Comando base de arranque
-```powershell
-Set-Location "C:\Users\USUARIO\Documents\Universidad\Semestre 6\Topicos especiales ing soft\Entregas\entregas"
+```
 docker compose up -d
 docker compose ps
 ```
