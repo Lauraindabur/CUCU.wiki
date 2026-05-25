@@ -226,7 +226,3 @@ Invoke-WebRequest -Uri "http://localhost/api/v3/ratings?usuario_id=1" -UseBasicP
 
 Nota:
 - Si aparece 502 transitorio tras reinicios, reiniciar nginx y reintentar pruebas.
-
-## 14. Notas para Publicacion en Wiki
-- Este documento esta redactado como referencia tecnica y puede copiarse directamente a la wiki institucional.
-- Se recomienda adjuntar capturas de salidas 200/201 para respaldo de sustentacion.
