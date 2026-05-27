@@ -458,12 +458,6 @@ flowchart LR
 | Rendimiento | Mejora tiempos de respuesta al usuario |
 | Procesamiento en background | Operaciones densas ocurren fuera del request principal |
 | Compatibilidad legacy | Permite optimizar el monolito sin migrarlo completamente |
----
-# 8. Internacionalización (i18n)
-
-Con el objetivo de garantizar accesibilidad y usabilidad internacional, la plataforma implementa soporte bilingüe completo utilizando el sistema nativo de internacionalización de Django.
-
-La solución fue diseñada para permitir una experiencia transparente y persistente entre múltiples idiomas sin afectar la navegación del usuario.
 
 ---
 
@@ -648,5 +642,5 @@ Invoke-WebRequest -Uri "http://localhost/api/v3/ratings?usuario_id=1" -UseBasicP
 - Se implementaron mecanismos de resiliencia y asincronia.
 - La cobertura migrada supera el 70%, cumpliendo el criterio de excelencia arquitectonica.
 - El despliegue en AWS mediante Docker Compose y Nginx Gateway opera correctamente.
-```
-````
+
+
