@@ -29,17 +29,6 @@ Para lograr esta convivencia, se ha orquestado un **API Gateway apoyado en Nginx
 
 ---
 
-# 3. Arquitectura de Solucion
-
-## 3.1 Patron arquitectonico principal
-
-- Strangler Pattern para migracion incremental.
-- API Gateway con Nginx.
-- Compatibilidad legacy en v1.
-- Microservicios desacoplados en v2/v3.
-
----
-
 ## 3.2 Diagrama general de arquitectura
 
 ```mermaid
