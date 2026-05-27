@@ -1,8 +1,7 @@
-````markdown
+
 # Arquitectura de Software 2026-I  
 # Entrega 2 — Migracion a Microservicios, Integracion y Resiliencia
 
----
 
 # 1. Proposito
 
